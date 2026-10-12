@@ -1,0 +1,27 @@
+# Image processing
+opencv-python
+Pillow
+
+# Data manipulation
+numpy
+pandas
+
+# Visualization
+matplotlib
+seaborn
+
+# Machine learning and evaluation
+scikit-learn
+
+# Deep learning
+tensorflow
+
+# Web application
+streamlit
+
+# Notebooks
+jupyter
+ipykernel
+
+# Testing
+pytest
