@@ -44,20 +44,48 @@ BrainScan-AI/
 └── requirements.txt
 ```
 
-## 5. Installation
+## 5. Installation et Tests
 
-Les instructions détaillées d'installation et d'exécution seront complétées après la mise en place de l'environnement Python.
+1. Activer l'environnement virtuel :
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-## 6. Utilisation
+2. Installer les dépendances si nécessaire :
+```powershell
+pip install -r requirements.txt
+```
+
+3. Exécuter la suite de tests unitaires :
+```powershell
+pytest tests/ -v
+```
+
+## 6. Prétraitement et Préparation des Données
+
+- **Dataset initial** : 7023 images réparties en 4 classes (`glioma`, `meningioma`, `notumor`, `pituitary`).
+- **Détection des doublons** : 297 doublons exacts identifiés et exclus via le manifest (`reports/manifest.csv`). Le dataset retenu compte **6726 images**.
+- **Canaux** : Conversion en 1 canal (niveaux de gris, `cv2.IMREAD_GRAYSCALE`) afin d'éliminer le biais « couleur ⇒ notumor » (116 images en couleur appartenaient toutes à `notumor`).
+- **Dimensions** : Redimensionnement à $128 \times 128$ par étirement (`cv2.INTER_AREA`).
+- **Normalisation** : Conversion des pixels en `float32` et mise à l'échelle dans $[0, 1]$ ($\div 255$).
+- **Découpage sans fuite (Data Leakage Prevention)** :
+  - Découpage par `group_id` (regroupant les quasi-doublons de la même coupe IRM) avec stratification par classe et graine fixe (`SEED = 42`).
+  - **Train** : 4804 images (71.4 %)
+  - **Validation** : 961 images (14.3 %)
+  - **Test** : 961 images (14.3 %)
+  - Zéro groupe partagé entre deux ensembles.
+
+## 7. Utilisation
 
 L'application permettra de charger une image IRM et d'obtenir la classe prédite par le modèle entraîné.
-
 Les instructions de lancement seront ajoutées après le développement de l'interface Streamlit.
 
-## 7. Limites
+## 8. Limites
 
 Ce projet est un prototype pédagogique. Les prédictions ne constituent pas un diagnostic médical et ne doivent pas être utilisées seules pour prendre une décision clinique.
 
-## 8. État du projet
+## 9. État du projet
 
-Initialisation du repository et préparation de l'environnement en cours.
+- **Jour 1 (Initialisation)** : Terminé.
+- **Jour 2 (Exploration et préparation des données)** : Terminé (Manifest, Split, `src/data_loader.py` et tests unitaires validés).
+- **Jour 3 (Construction et entraînement du CNN)** : Prochaine étape.
